@@ -28,5 +28,23 @@ export class ItemService {
     // No validation, no type safety
     return this.http.post(`${this.apiUrl}/buy`, { itemId: itemId, userId: userId });
   }
+
+  // PayPal checkout methods
+  createPayPalOrder(amount: string, currencyCode: string, returnUrl: string, cancelUrl: string): Observable<any> {
+    return this.http.post('http://localhost:3000/api/paypal/create-order', {
+      amount: amount,
+      currencyCode: currencyCode,
+      returnUrl: returnUrl,
+      cancelUrl: cancelUrl
+    });
+  }
+
+  capturePayPalOrder(orderId: string): Observable<any> {
+    return this.http.post(`http://localhost:3000/api/paypal/capture-order/${orderId}`, {});
+  }
+
+  getPayPalOrderDetails(orderId: string): Observable<any> {
+    return this.http.get(`http://localhost:3000/api/paypal/order/${orderId}`);
+  }
 }
 
