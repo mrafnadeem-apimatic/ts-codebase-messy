@@ -12,11 +12,26 @@ This is an intentionally messy legacy-style application built with NestJS (backe
 
 ### Backend (NestJS)
 
-```bash
-cd backend
-npm install
-npm run dev
-```
+1. **Set up environment variables:**
+   ```bash
+   cd backend
+   cp .env.example .env
+   ```
+   
+   Then edit `.env` and add your PayPal credentials:
+   ```
+   PAYPAL_CLIENT_ID=your_paypal_client_id_here
+   PAYPAL_CLIENT_SECRET=your_paypal_client_secret_here
+   PAYPAL_ENVIRONMENT=Sandbox
+   ```
+   
+   Get your PayPal credentials from: https://developer.paypal.com/dashboard/
+
+2. **Install dependencies and run:**
+   ```bash
+   npm install
+   npm run dev
+   ```
 
 Backend runs on http://localhost:3000
 

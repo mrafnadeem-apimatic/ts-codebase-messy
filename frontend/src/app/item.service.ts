@@ -30,13 +30,24 @@ export class ItemService {
   }
 
   // PayPal checkout methods
-  createPayPalOrder(amount: string, currencyCode: string, returnUrl: string, cancelUrl: string): Observable<any> {
+  createPayPalOrder(amount: string, currencyCode: string, returnUrl: string, cancelUrl: string, items?: any[]): Observable<any> {
     return this.http.post('http://localhost:3000/api/paypal/create-order', {
       amount: amount,
       currencyCode: currencyCode,
       returnUrl: returnUrl,
-      cancelUrl: cancelUrl
+      cancelUrl: cancelUrl,
+      items: items
     });
+  }
+
+  updatePayPalOrder(orderId: string, updates: any[]): Observable<any> {
+    return this.http.patch(`http://localhost:3000/api/paypal/update-order/${orderId}`, {
+      updates: updates
+    });
+  }
+
+  authorizePayPalOrder(orderId: string): Observable<any> {
+    return this.http.post(`http://localhost:3000/api/paypal/authorize-order/${orderId}`, {});
   }
 
   capturePayPalOrder(orderId: string): Observable<any> {
